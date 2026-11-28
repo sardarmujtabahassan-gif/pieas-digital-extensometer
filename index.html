@@ -36,7 +36,6 @@
       line-height: 1.6;
     }
 
-    /* Navigation */
     nav {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
@@ -53,7 +52,6 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 2.2rem 1.5rem 4.5rem; }
 
-    /* Hero */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -105,7 +103,6 @@
     .dark-stat strong { display: block; font-size: 1.35rem; color: #38bdf8; font-weight: 800; }
     .dark-stat span { font-size: 0.76rem; color: #cbd5e1; }
 
-    /* Cards & Section Headers */
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 1.85rem; box-shadow: var(--shadow); margin-bottom: 2.2rem;
@@ -114,7 +111,6 @@
     .sec-head h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.015em; }
     .sec-head p { color: var(--slate); font-size: 0.94rem; }
 
-    /* PKR 45,000 Value Engineering */
     .value-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; }
     @media (max-width: 880px) { .value-grid { grid-template-columns: 1fr; } }
     .bar-group { display: flex; flex-direction: column; gap: 1rem; margin: 1.1rem 0; }
@@ -130,13 +126,12 @@
     .bom-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
     .bom-row:last-child { border-bottom: none; font-weight: 800; color: var(--cobalt); font-size: 0.98rem; padding-top: 0.75rem; }
 
-    /* SD Card Lab Analyzer */
     .wb-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.3rem; }
     .toggle-pill { display: inline-flex; background: var(--surface-alt); padding: 0.25rem; border-radius: 10px; border: 1px solid var(--border); }
     .t-btn { background: transparent; color: var(--slate); border: none; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .t-btn.active { background: var(--surface); color: var(--cobalt); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
-    .wb-grid { display: grid; grid-template-columns: 325px 1fr; gap: 1.6rem; }
+    .wb-grid { display: grid; grid-template-columns: 330px 1fr; gap: 1.6rem; }
     @media (max-width: 900px) { .wb-grid { grid-template-columns: 1fr; } }
 
     .sidebar { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.85rem; }
@@ -151,6 +146,7 @@
       width: 100%; background: var(--surface); border: 1px solid var(--border);
       color: var(--navy); padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
     }
+    .f-group input:focus, .f-group select:focus { outline: none; border-color: var(--cobalt); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 
     .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
@@ -161,7 +157,6 @@
     .tag-ok { display: inline-block; background: var(--emerald-soft); color: var(--emerald); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
     .tag-warn { display: inline-block; background: var(--amber-soft); color: var(--amber); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
 
-    /* EXTENSOMETER ACCURACY & TEST RECORD LOGBOOK */
     .log-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
     .log-kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.1rem; }
     .log-kpi span { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; }
@@ -172,7 +167,6 @@
     table.log-table th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
     .del-btn { background: var(--red-soft); color: var(--red); border: none; padding: 0.25rem 0.55rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.76rem; }
 
-    /* Interactive Hardware Explorer */
     .hw-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.6rem; align-items: start; }
     @media (max-width: 860px) { .hw-grid { grid-template-columns: 1fr; } }
     .hw-list { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -191,7 +185,6 @@
     .hw-specs td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border); }
     .hw-specs td:first-child { font-weight: 700; color: var(--navy); width: 38%; }
 
-    /* Pre-Test Safety Calculator */
     .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
     .calc-res { margin-top: 1.1rem; padding: 1rem 1.25rem; border-radius: 12px; font-weight: 600; font-size: 0.92rem; }
 
@@ -306,7 +299,7 @@
     <div class="wb-top">
       <div>
         <h2 style="font-size:1.45rem; font-weight:800;">Post-Test SD Card Analyzer & Accuracy Evaluator</h2>
-        <p style="color:var(--slate); font-size:0.9rem;">Upload any <code>TEST_XXX.CSV</code> from the Arduino Due SD card to inspect pure <b>Engineering Stress–Strain</b> or <b>Force–Displacement</b> curves, evaluate accuracy against reference UTS, and save the run into the Extensometer Record Logbook below.</p>
+        <p style="color:var(--slate); font-size:0.9rem;">Upload any <code>TEST_XXX.CSV</code> from the Arduino Due SD card. Enter your exact measured specimen dimensions (or quick-fill an ASTM die geometry) to compute <b>Engineering Stress–Strain</b> or <b>Force–Displacement</b> and log accuracy.</p>
       </div>
       <div class="toggle-pill">
         <button class="t-btn active" id="btnStressStrain" onclick="setGraphMode('ss')">Engineering Stress–Strain</button>
@@ -325,39 +318,41 @@
         </div>
 
         <div class="f-group">
-          <label>Material / Specimen Label</label>
-          <input type="text" id="inMatName" value="Vulcanised Rubber (ASTM D412)" />
+          <label>Optional ASTM Die Quick-Fill (All Fields Editable)</label>
+          <select id="geomPreset" onchange="applyGeomPreset()">
+            <option value="custom" selected>Custom Specimen Dimensions (Manual Entry)</option>
+            <option value="d412_a">ASTM D412 Die A (12.0 mm width, 40 mm gauge)</option>
+            <option value="d412_c">ASTM D412 Die C (6.0 mm width, 33 mm gauge)</option>
+            <option value="d412_d">ASTM D412 Die D (3.0 mm width, 33 mm gauge)</option>
+            <option value="d638_1">ASTM D638 Type I (13.0 mm width, 50 mm gauge)</option>
+            <option value="d638_4">ASTM D638 Type IV (6.0 mm width, 33 mm gauge)</option>
+          </select>
         </div>
 
         <div class="f-group">
-          <label>Specimen Geometry Preset</label>
-          <select id="geomPreset" onchange="applyGeomPreset()">
-            <option value="rubber">Thesis Vulcanised Rubber (7.17 × 2.00 mm)</option>
-            <option value="astm_d412">ASTM D412 Die C (6.00 × 2.00 mm, L₀ 33 mm)</option>
-            <option value="astm_d638">ASTM D638 Type I (13.0 × 3.20 mm, L₀ 50 mm)</option>
-            <option value="custom">Custom Specimen Dimensions</option>
-          </select>
+          <label>Material / Specimen Label</label>
+          <input type="text" id="inMatName" value="Vulcanised Rubber (Lab Specimen)" placeholder="e.g., Natural Rubber Strip" />
         </div>
 
         <div class="grid-2">
           <div class="f-group">
             <label>Width b (mm)</label>
-            <input type="number" id="inW" step="0.01" value="7.17" oninput="processData()" />
+            <input type="number" id="inW" step="0.01" value="7.17" oninput="markCustom(); processData()" />
           </div>
           <div class="f-group">
             <label>Thickness t (mm)</label>
-            <input type="number" id="inT" step="0.01" value="2.00" oninput="processData()" />
+            <input type="number" id="inT" step="0.01" value="2.00" oninput="markCustom(); processData()" />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="f-group">
             <label>Gauge L₀ (mm)</label>
-            <input type="number" id="inL0" step="0.1" value="25.0" oninput="processData()" />
+            <input type="number" id="inL0" step="0.1" value="25.0" oninput="markCustom(); processData()" />
           </div>
           <div class="f-group">
             <label>Reference UTS (MPa)</label>
-            <input type="number" id="inRefUTS" step="0.1" value="30.0" oninput="processData()" />
+            <input type="number" id="inRefUTS" step="0.1" value="30.0" placeholder="Optional" oninput="processData()" />
           </div>
         </div>
 
@@ -365,7 +360,7 @@
           💾 Save Run to Extensometer Logbook
         </button>
         <button class="btn btn-outline" style="width:100%; justify-content:center;" onclick="loadThesisDataset()">
-          Reset to Thesis Rubber Dataset
+          Reset to Thesis Validation Dataset
         </button>
       </div>
 
@@ -405,7 +400,7 @@
     <div class="wb-top">
       <div>
         <h2 style="font-size:1.45rem; font-weight:800;">Extensometer Accuracy & Test Record Logbook</h2>
-        <p style="color:var(--slate); font-size:0.9rem;">Persistent record of experimental runs taken on the PIEAS Digital Extensometer—tracking repeatability, load-cell utilization, and overall machine measurement accuracy.</p>
+        <p style="color:var(--slate); font-size:0.9rem;">Persistent record of experimental runs taken on the PIEAS Digital Extensometer—tracking repeatability, specimen dimensions, load-cell utilization, and overall measurement accuracy.</p>
       </div>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
         <button class="btn" onclick="exportMasterCSV()">📥 Export Master Logbook (.CSV)</button>
@@ -417,7 +412,7 @@
       <div class="log-kpi"><span>Total Recorded Runs</span><strong id="logTotalRuns">3</strong></div>
       <div class="log-kpi"><span>Mean Machine Accuracy</span><strong id="logMeanAcc" style="color:var(--emerald);">97.8%</strong></div>
       <div class="log-kpi"><span>Mean Error Deviation</span><strong id="logMeanErr">2.2%</strong></div>
-      <div class="log-kpi"><span>Max Recorded Force</span><strong id="logMaxForce">430.2 N</strong></div>
+      <div class="log-kpi"><span>Max Recorded Force</span><strong id="logMaxForce">438.8 N</strong></div>
     </div>
 
     <div class="table-wrap">
@@ -427,7 +422,7 @@
             <th>Run ID / File</th>
             <th>Date</th>
             <th>Material / Specimen</th>
-            <th>Area (mm²)</th>
+            <th>Dimensions (b×t, L₀)</th>
             <th>Peak Force (N)</th>
             <th>Measured UTS (MPa)</th>
             <th>Reference UTS (MPa)</th>
@@ -479,7 +474,7 @@
   <section id="safety-calc" class="card">
     <div class="sec-head">
       <h2>Pre-Test Load-Cell Safety & Overload Planner</h2>
-      <p>Verify before clamping a specimen that its expected breaking force stays safely within the installed <b>100 kg (980 N) S-type load cell</b> (and 3302.5 N structural frame rating).</p>
+      <p>Enter your specimen dimensions and expected UTS before clamping to verify that breaking force stays safely below the <b>100 kg (980 N) S-type load cell</b> (and 3302.5 N structural frame rating).</p>
     </div>
     <div class="calc-grid">
       <div class="f-group">
@@ -506,26 +501,26 @@
 </div>
 
 <script>
-  // Optional: Paste a Google Apps Script Web App URL here to also sync every saved run to a central Google Sheet
   const CLOUD_WEBHOOK_URL = "";
 
   let graphMode = 'ss';
   let rawDisp = [];
   let rawForce = [];
-  let activeFileName = "THESIS_BENCHMARK.CSV";
+  let activeFileName = "TEST_001.CSV";
   let currentSummary = {};
 
   const presets = {
-    rubber:    { w: 7.17, t: 2.00, l0: 25.0, uts: 30.0, name: "Vulcanised Rubber (ASTM D412)" },
-    astm_d412: { w: 6.00, t: 2.00, l0: 33.0, uts: 25.0, name: "Elastomer Die C (ASTM D412)" },
-    astm_d638: { w: 13.0, t: 3.20, l0: 50.0, uts: 26.0, name: "HDPE Polymer (ASTM D638)" }
+    d412_a: { w: 12.0, t: 2.0, l0: 40.0 },
+    d412_c: { w: 6.0,  t: 2.0, l0: 33.0 },
+    d412_d: { w: 3.0,  t: 2.0, l0: 33.0 },
+    d638_1: { w: 13.0, t: 3.2, l0: 50.0 },
+    d638_4: { w: 6.0,  t: 3.2, l0: 33.0 }
   };
 
-  // Default baseline validation records from PIEAS lab testing
   const defaultRecords = [
-    { id: "TEST_001.CSV", date: "2026-10-14", material: "Vulcanised Rubber (Run 1)", area: 14.34, force: 422.3, measUTS: 29.45, refUTS: 30.0, accuracy: 98.2, builtin: true },
-    { id: "TEST_002.CSV", date: "2026-10-16", material: "Vulcanised Rubber (Run 2)", area: 14.34, force: 438.8, measUTS: 30.60, refUTS: 30.0, accuracy: 98.0, builtin: true },
-    { id: "TEST_003.CSV", date: "2026-10-21", material: "Silicone Elastomer Strip",  area: 12.00, force: 99.1,  measUTS: 8.26,  refUTS: 8.50, accuracy: 97.2, builtin: true }
+    { id: "TEST_001.CSV", date: "2026-10-14", material: "Vulcanised Rubber (Run 1)", dims: "7.17×2.00 mm, L₀ 25", area: 14.34, force: 422.3, measUTS: 29.45, refUTS: 30.0, accuracy: 98.2, builtin: true },
+    { id: "TEST_002.CSV", date: "2026-10-16", material: "Vulcanised Rubber (Run 2)", dims: "7.17×2.00 mm, L₀ 25", area: 14.34, force: 438.8, measUTS: 30.60, refUTS: 30.0, accuracy: 98.0, builtin: true },
+    { id: "TEST_003.CSV", date: "2026-10-21", material: "Silicone Elastomer Strip",  dims: "6.00×2.00 mm, L₀ 33", area: 12.00, force: 99.1,  measUTS: 8.26,  refUTS: 8.50, accuracy: 97.2, builtin: true }
   ];
 
   function getLogRecords() {
@@ -538,31 +533,33 @@
     const tbody = document.getElementById("logTableBody");
     tbody.innerHTML = "";
 
-    let accSum = 0;
-    let maxF = 0;
+    let accSum = 0, accCount = 0, maxF = 0;
 
     records.forEach((r, idx) => {
-      accSum += r.accuracy;
+      if (r.accuracy !== null) { accSum += r.accuracy; accCount++; }
       if (r.force > maxF) maxF = r.force;
-      const errPct = (100 - r.accuracy).toFixed(1);
       const customIdx = idx - defaultRecords.length;
+
+      const accCell = r.accuracy !== null
+        ? `<span class="${r.accuracy >= 92 ? 'tag-ok' : 'tag-warn'}">${r.accuracy.toFixed(1)}% (${(100 - r.accuracy).toFixed(1)}% err)</span>`
+        : `<span style="color:var(--muted);font-size:0.78rem;">No Ref UTS</span>`;
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td><strong>${r.id}</strong></td>
         <td>${r.date}</td>
         <td>${r.material}</td>
-        <td>${r.area.toFixed(2)}</td>
+        <td>${r.dims}</td>
         <td>${r.force.toFixed(1)} N</td>
         <td>${r.measUTS.toFixed(2)} MPa</td>
-        <td>${r.refUTS.toFixed(2)} MPa</td>
-        <td><span class="${r.accuracy >= 92 ? 'tag-ok' : 'tag-warn'}">${r.accuracy.toFixed(1)}% (${errPct}% err)</span></td>
+        <td>${r.refUTS > 0 ? r.refUTS.toFixed(2) + ' MPa' : '—'}</td>
+        <td>${accCell}</td>
         <td>${r.builtin ? '<span style="color:var(--muted);font-size:0.76rem;">Baseline</span>' : `<button class="del-btn" onclick="deleteRun(${customIdx})">Delete</button>`}</td>
       `;
       tbody.appendChild(tr);
     });
 
-    const meanAcc = records.length ? (accSum / records.length) : 0;
+    const meanAcc = accCount ? (accSum / accCount) : 0;
     document.getElementById("logTotalRuns").textContent = records.length;
     document.getElementById("logMeanAcc").textContent = `${meanAcc.toFixed(1)}%`;
     document.getElementById("logMeanErr").textContent = `${(100 - meanAcc).toFixed(1)}%`;
@@ -576,6 +573,7 @@
       id: activeFileName,
       date: today,
       material: matName,
+      dims: `${currentSummary.w.toFixed(2)}×${currentSummary.t.toFixed(2)} mm, L₀ ${currentSummary.l0}`,
       area: currentSummary.area,
       force: currentSummary.maxForce,
       measUTS: currentSummary.maxStress,
@@ -593,7 +591,7 @@
       fetch(CLOUD_WEBHOOK_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(newRecord) }).catch(() => {});
     }
 
-    alert(`Saved "${activeFileName}" (${currentSummary.accuracy.toFixed(1)}% accuracy) to the Extensometer Record Logbook!`);
+    alert(`Saved "${activeFileName}" to the Extensometer Record Logbook!`);
   }
 
   function deleteRun(customIdx) {
@@ -610,9 +608,9 @@
 
   function exportMasterCSV() {
     const records = getLogRecords();
-    let csv = "Run_ID,Date,Material,Area_mm2,Peak_Force_N,Measured_UTS_MPa,Reference_UTS_MPa,Accuracy_Pct\n";
+    let csv = "Run_ID,Date,Material,Dimensions,Area_mm2,Peak_Force_N,Measured_UTS_MPa,Reference_UTS_MPa,Accuracy_Pct\n";
     records.forEach(r => {
-      csv += `"${r.id}","${r.date}","${r.material}",${r.area.toFixed(2)},${r.force.toFixed(1)},${r.measUTS.toFixed(2)},${r.refUTS.toFixed(2)},${r.accuracy.toFixed(1)}\n`;
+      csv += `"${r.id}","${r.date}","${r.material}","${r.dims}",${r.area.toFixed(2)},${r.force.toFixed(1)},${r.measUTS.toFixed(2)},${r.refUTS > 0 ? r.refUTS.toFixed(2) : ""},${r.accuracy !== null ? r.accuracy.toFixed(1) : ""}\n`;
     });
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -708,21 +706,27 @@
     processData();
   }
 
+  function markCustom() {
+    document.getElementById('geomPreset').value = 'custom';
+  }
+
   function applyGeomPreset() {
     const val = document.getElementById('geomPreset').value;
     if (presets[val]) {
       document.getElementById('inW').value = presets[val].w;
       document.getElementById('inT').value = presets[val].t;
       document.getElementById('inL0').value = presets[val].l0;
-      document.getElementById('inRefUTS').value = presets[val].uts;
-      document.getElementById('inMatName').value = presets[val].name;
     }
     processData();
   }
 
   function loadThesisDataset() {
-    document.getElementById('geomPreset').value = 'rubber';
-    applyGeomPreset();
+    document.getElementById('geomPreset').value = 'custom';
+    document.getElementById('inW').value = 7.17;
+    document.getElementById('inT').value = 2.00;
+    document.getElementById('inL0').value = 25.0;
+    document.getElementById('inRefUTS').value = 30.0;
+    document.getElementById('inMatName').value = "Vulcanised Rubber (Lab Specimen)";
     activeFileName = "TEST_001.CSV";
     rawDisp  = [0.0, 1.25, 2.50, 5.00, 8.75, 12.50, 16.25, 20.00, 23.75, 27.50];
     rawForce = [0.0, 19.8, 39.5, 77.4, 135.2, 194.0, 254.5, 315.8, 373.4, 422.3];
@@ -734,7 +738,7 @@
     const w = parseFloat(document.getElementById('inW').value) || 1;
     const t = parseFloat(document.getElementById('inT').value) || 1;
     const l0 = parseFloat(document.getElementById('inL0').value) || 1;
-    const refUTS = parseFloat(document.getElementById('inRefUTS').value) || 1;
+    const refUTS = parseFloat(document.getElementById('inRefUTS').value) || 0;
     const area = w * t;
 
     const pts = [];
@@ -757,16 +761,21 @@
     chart.data.datasets[0].data = pts;
     chart.update();
 
-    const utsErr = Math.abs((maxStress - refUTS) / refUTS) * 100;
-    const accuracy = Math.max(0, 100 - utsErr);
+    let accuracy = null;
+    const accTag = document.getElementById('outAccuracy');
+    if (refUTS > 0) {
+      const utsErr = Math.abs((maxStress - refUTS) / refUTS) * 100;
+      accuracy = Math.max(0, 100 - utsErr);
+      accTag.textContent = `${accuracy.toFixed(1)}% Accuracy (${utsErr.toFixed(1)}% err)`;
+      accTag.className = accuracy >= 92 ? 'tag-ok' : 'tag-warn';
+    } else {
+      accTag.textContent = `No Reference UTS Entered`;
+      accTag.className = 'tag-ok';
+    }
 
-    currentSummary = { area, maxForce, maxStress, refUTS, accuracy };
+    currentSummary = { w, t, l0, area, maxForce, maxStress, refUTS, accuracy };
 
     document.getElementById('outUTS').textContent = `${maxStress.toFixed(2)} MPa`;
-    const accTag = document.getElementById('outAccuracy');
-    accTag.textContent = `${accuracy.toFixed(1)}% Accuracy (${utsErr.toFixed(1)}% err)`;
-    accTag.className = accuracy >= 92 ? 'tag-ok' : 'tag-warn';
-
     document.getElementById('outForce').textContent = `${maxForce.toFixed(1)} N`;
     const pctCap = (maxForce / 980) * 100;
     const safeTag = document.getElementById('outSafety');
