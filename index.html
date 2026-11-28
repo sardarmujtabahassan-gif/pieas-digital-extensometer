@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mujtaba Hassan & Muhammad Khizer Khan | PCB-Based Digital Extensometer — PIEAS</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --grid: rgba(15, 23, 42, 0.028);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --cobalt: #1d4ed8;
+      --cobalt-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1rem; color: var(--navy); }
+    .brand-tag { background: var(--navy); color: #fff; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.74rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 1.4rem; font-size: 0.88rem; font-weight: 600; }
+    .nav-links a { color: var(--slate); text-decoration: none; transition: 0.2s; }
+    .nav-links a:hover { color: var(--cobalt); }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 2.2rem 1.5rem 4.5rem; }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.8rem 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--cobalt-soft); color: var(--cobalt);
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.95rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 0.9rem; }
+    .hero p { color: var(--slate); font-size: 1.02rem; margin-bottom: 1.5rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .btn {
+      background: var(--cobalt); color: #fff; border: none; padding: 0.7rem 1.25rem;
+      border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.2s;
+    }
+    .btn:hover { background: #1e40af; transform: translateY(-1px); }
+    .btn-emerald { background: var(--emerald); }
+    .btn-emerald:hover { background: #047857; }
+    .btn-outline { background: var(--surface); color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    .credits {
+      padding-top: 1.1rem; border-top: 1px solid var(--border);
+      font-size: 0.86rem; color: var(--slate); display: grid; gap: 0.3rem;
+    }
+    .credits strong { color: var(--navy); }
+
+    .hero-card {
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 1.65rem;
+    }
+    .hero-card h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 1rem; }
+    .kpi-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .dark-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 0.95rem; border-radius: 12px; }
+    .dark-stat strong { display: block; font-size: 1.35rem; color: #38bdf8; font-weight: 800; }
+    .dark-stat span { font-size: 0.76rem; color: #cbd5e1; }
+
+    /* Cards & Section Headers */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 1.85rem; box-shadow: var(--shadow); margin-bottom: 2.2rem;
+    }
+    .sec-head { margin-bottom: 1.3rem; }
+    .sec-head h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.015em; }
+    .sec-head p { color: var(--slate); font-size: 0.94rem; }
+
+    /* PKR 45,000 Value Engineering */
+    .value-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; }
+    @media (max-width: 880px) { .value-grid { grid-template-columns: 1fr; } }
+    .bar-group { display: flex; flex-direction: column; gap: 1rem; margin: 1.1rem 0; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .track { width: 100%; height: 14px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .fill-comm { width: 100%; height: 100%; background: #94a3b8; }
+    .fill-pieas { width: 2.2%; min-width: 18px; height: 100%; background: var(--emerald); border-radius: 999px; }
+    .savings-box { background: var(--emerald-soft); border: 1px solid #a7f3d0; border-radius: 14px; padding: 1.1rem 1.3rem; }
+    .savings-box strong { font-size: 1.45rem; color: var(--emerald); display: block; line-height: 1.15; }
+    .savings-box span { font-size: 0.85rem; color: #065f46; font-weight: 600; }
+
+    .bom-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; }
+    .bom-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .bom-row:last-child { border-bottom: none; font-weight: 800; color: var(--cobalt); font-size: 0.98rem; padding-top: 0.75rem; }
+
+    /* SD Card Lab Analyzer */
+    .wb-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.3rem; }
+    .toggle-pill { display: inline-flex; background: var(--surface-alt); padding: 0.25rem; border-radius: 10px; border: 1px solid var(--border); }
+    .t-btn { background: transparent; color: var(--slate); border: none; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .t-btn.active { background: var(--surface); color: var(--cobalt); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .wb-grid { display: grid; grid-template-columns: 325px 1fr; gap: 1.6rem; }
+    @media (max-width: 900px) { .wb-grid { grid-template-columns: 1fr; } }
+
+    .sidebar { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .upload-zone {
+      border: 2px dashed var(--cobalt); background: var(--cobalt-soft); border-radius: 12px;
+      padding: 0.9rem; text-align: center; cursor: pointer; color: var(--cobalt);
+      font-weight: 700; font-size: 0.86rem; transition: 0.2s;
+    }
+    .upload-zone:hover { background: #dbeafe; }
+    .f-group label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+    .f-group input, .f-group select {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--navy); padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+
+    .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+    .metrics-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .m-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
+    .m-card small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .m-card strong { font-size: 1.12rem; color: var(--navy); display: block; margin-top: 0.15rem; }
+    .tag-ok { display: inline-block; background: var(--emerald-soft); color: var(--emerald); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+    .tag-warn { display: inline-block; background: var(--amber-soft); color: var(--amber); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+
+    /* EXTENSOMETER ACCURACY & TEST RECORD LOGBOOK */
+    .log-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .log-kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.1rem; }
+    .log-kpi span { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; }
+    .log-kpi strong { font-size: 1.35rem; color: var(--cobalt); font-weight: 800; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table.log-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.log-table th, table.log-table td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    table.log-table th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
+    .del-btn { background: var(--red-soft); color: var(--red); border: none; padding: 0.25rem 0.55rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.76rem; }
+
+    /* Interactive Hardware Explorer */
+    .hw-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .hw-grid { grid-template-columns: 1fr; } }
+    .hw-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .hw-btn {
+      text-align: left; background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 0.85rem 1rem; border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .hw-btn:hover { border-color: var(--cobalt); }
+    .hw-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .hw-btn strong { display: block; font-size: 0.95rem; }
+    .hw-btn span { font-size: 0.8rem; opacity: 0.8; }
+    .hw-detail { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+    .hw-detail h3 { color: var(--cobalt); margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .hw-detail p { color: var(--slate); font-size: 0.92rem; margin-bottom: 1rem; }
+    .hw-specs { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; font-size: 0.86rem; }
+    .hw-specs td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border); }
+    .hw-specs td:first-child { font-weight: 700; color: var(--navy); width: 38%; }
+
+    /* Pre-Test Safety Calculator */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .calc-res { margin-top: 1.1rem; padding: 1rem 1.25rem; border-radius: 12px; font-weight: 600; font-size: 0.92rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+    @media print {
+      nav, .hero-actions, .upload-zone, #value-eng, #logbook-sec, #hw-explorer, #safety-calc, footer { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <div class="brand"><span class="brand-tag">PIEAS DME</span> Mujtaba Hassan & Muhammad Khizer Khan</div>
+    <div class="nav-links">
+      <a href="#value-eng">PKR 45K Impact</a>
+      <a href="#workbench">SD Card Analyzer</a>
+      <a href="#logbook-sec">Accuracy & Test Logbook</a>
+      <a href="#hw-explorer">Hardware & PCB</a>
+      <a href="#safety-calc">Safety Check</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="pill">B.S. Mechanical Engineering Thesis • PIEAS Islamabad</div>
+      <h1>Design & Modelling of a PCB-Based Digital Extensometer</h1>
+      <p>An affordable, standalone tensile and compression testing instrument engineered from the ground up—combining an Ansys-verified Al6061-T6 frame, SFU1605 ball-screw drive, custom single-sided interconnect PCB, and pure-physics Arduino Due SD-card data acquisition.</p>
+      <div class="hero-actions">
+        <a href="#workbench" class="btn">Upload CSV & Analyze ↓</a>
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print Lab Test Certificate</button>
+      </div>
+      <div class="credits">
+        <div><strong>Project Team:</strong> Mujtaba Hassan & Muhammad Khizer Khan</div>
+        <div><strong>Supervised by:</strong> Dr. Zahid Iqbal • Department of Mechanical Engineering, PIEAS</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Verified System Benchmarks</h3>
+      <div class="kpi-2">
+        <div class="dark-stat"><strong>PKR 45,000</strong><span>Total Project Build Budget</span></div>
+        <div class="dark-stat"><strong>52.2 MPa</strong><span>Max FEA Stress (FoS ≈ 5.0)</span></div>
+        <div class="dark-stat"><strong>0.00208 mm</strong><span>Linear Encoder Resolution</span></div>
+        <div class="dark-stat"><strong>980 N / 3302 N</strong><span>Load Cell / Structural Limit</span></div>
+      </div>
+      <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid rgba(255,255,255,0.1); font-size:0.8rem; color:#94a3b8;">
+        <b>Direct DAQ Outputs:</b> Force (N) • Displacement (mm) • Engineering Stress (MPa) • Engineering Strain • Crosshead Speed (mm/min)
+      </div>
+    </div>
+  </section>
+
+  <!-- PKR 45,000 VALUE ENGINEERING -->
+  <section id="value-eng" class="card">
+    <div class="sec-head">
+      <h2>PKR 45,000 Value Engineering & Laboratory Impact</h2>
+      <p>Commercial Universal Testing Machines cost millions of rupees, restricting student access. Through in-house PIEAS workshop machining and custom PCB fabrication, we built a complete digital testing system within a PKR 45,000 budget.</p>
+    </div>
+
+    <div class="value-grid">
+      <div>
+        <div class="bar-group">
+          <div>
+            <div class="bar-lbl"><span>Entry-Level Commercial Benchtop UTM</span><span style="color:var(--slate);">PKR 2,500,000+</span></div>
+            <div class="track"><div class="fill-comm"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>PIEAS PCB-Based Digital Extensometer</span><span style="color:var(--emerald);">PKR 45,000</span></div>
+            <div class="track"><div class="fill-pieas"></div></div>
+          </div>
+        </div>
+
+        <div class="savings-box">
+          <strong>~98.2% Cost Reduction</strong>
+          <span>Full digital load/displacement DAQ, live 3.5" TFT plotting, and SD card CSV/BMP export engineered for PKR 45,000.</span>
+        </div>
+
+        <div style="margin-top:1rem; display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; font-size:0.82rem;">
+          <div style="background:var(--surface-alt); padding:0.75rem; border-radius:10px; border:1px solid var(--border);">
+            <strong style="color:var(--cobalt); display:block;">SDG 4</strong>Quality Education in Mechanics Labs
+          </div>
+          <div style="background:var(--surface-alt); padding:0.75rem; border-radius:10px; border:1px solid var(--border);">
+            <strong style="color:var(--cobalt); display:block;">SDG 9</strong>Local Hardware & PCB Innovation
+          </div>
+          <div style="background:var(--surface-alt); padding:0.75rem; border-radius:10px; border:1px solid var(--border);">
+            <strong style="color:var(--cobalt); display:block;">SDG 12</strong>Efficient Material Characterization
+          </div>
+        </div>
+      </div>
+
+      <div class="bom-box">
+        <h3 style="font-size:0.95rem; margin-bottom:0.6rem; color:var(--navy);">Subsystem Budget Allocation (PKR 45,000)</h3>
+        <div class="bom-row"><span>Al6061-T6 Frame, Slider & Base Plates</span><span>32%</span></div>
+        <div class="bom-row"><span>600 W Geared DC Motor (1:20) & PWM Drive</span><span>24%</span></div>
+        <div class="bom-row"><span>100 kg S-Type Load Cell & 2400 PPR Encoder</span><span>22%</span></div>
+        <div class="bom-row"><span>SFU1605 Ball Screw, Bearings & Couplers</span><span>12%</span></div>
+        <div class="bom-row"><span>Arduino Due, 3.5" TFT LCD, Keypad & Custom PCB</span><span>10%</span></div>
+        <div class="bom-row"><span>Total Engineered System Cost</span><span>PKR 45,000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SD CARD LAB ANALYZER -->
+  <section id="workbench" class="card">
+    <div class="wb-top">
+      <div>
+        <h2 style="font-size:1.45rem; font-weight:800;">Post-Test SD Card Analyzer & Accuracy Evaluator</h2>
+        <p style="color:var(--slate); font-size:0.9rem;">Upload any <code>TEST_XXX.CSV</code> from the Arduino Due SD card to inspect pure <b>Engineering Stress–Strain</b> or <b>Force–Displacement</b> curves, evaluate accuracy against reference UTS, and save the run into the Extensometer Record Logbook below.</p>
+      </div>
+      <div class="toggle-pill">
+        <button class="t-btn active" id="btnStressStrain" onclick="setGraphMode('ss')">Engineering Stress–Strain</button>
+        <button class="t-btn" id="btnForceDisp" onclick="setGraphMode('fd')">Force vs. Displacement</button>
+      </div>
+    </div>
+
+    <div class="wb-grid">
+      <div class="sidebar">
+        <label class="upload-zone" for="csvUpload">
+          📂 Upload SD Card CSV (<code>TEST_XXX.CSV</code>)
+          <input type="file" id="csvUpload" accept=".csv" style="display:none;" />
+        </label>
+        <div id="activeFileLabel" style="font-size:0.78rem; color:var(--emerald); font-weight:700; text-align:center;">
+          Active: PIEAS Vulcanised Rubber Validation Run
+        </div>
+
+        <div class="f-group">
+          <label>Material / Specimen Label</label>
+          <input type="text" id="inMatName" value="Vulcanised Rubber (ASTM D412)" />
+        </div>
+
+        <div class="f-group">
+          <label>Specimen Geometry Preset</label>
+          <select id="geomPreset" onchange="applyGeomPreset()">
+            <option value="rubber">Thesis Vulcanised Rubber (7.17 × 2.00 mm)</option>
+            <option value="astm_d412">ASTM D412 Die C (6.00 × 2.00 mm, L₀ 33 mm)</option>
+            <option value="astm_d638">ASTM D638 Type I (13.0 × 3.20 mm, L₀ 50 mm)</option>
+            <option value="custom">Custom Specimen Dimensions</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="f-group">
+            <label>Width b (mm)</label>
+            <input type="number" id="inW" step="0.01" value="7.17" oninput="processData()" />
+          </div>
+          <div class="f-group">
+            <label>Thickness t (mm)</label>
+            <input type="number" id="inT" step="0.01" value="2.00" oninput="processData()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="f-group">
+            <label>Gauge L₀ (mm)</label>
+            <input type="number" id="inL0" step="0.1" value="25.0" oninput="processData()" />
+          </div>
+          <div class="f-group">
+            <label>Reference UTS (MPa)</label>
+            <input type="number" id="inRefUTS" step="0.1" value="30.0" oninput="processData()" />
+          </div>
+        </div>
+
+        <button class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="saveCurrentRunToLogbook()">
+          💾 Save Run to Extensometer Logbook
+        </button>
+        <button class="btn btn-outline" style="width:100%; justify-content:center;" onclick="loadThesisDataset()">
+          Reset to Thesis Rubber Dataset
+        </button>
+      </div>
+
+      <div>
+        <div class="chart-box">
+          <canvas id="utmChart" height="122"></canvas>
+        </div>
+
+        <div class="metrics-4">
+          <div class="m-card">
+            <small>Measured UTS vs. Reference</small>
+            <strong id="outUTS">29.45 MPa</strong>
+            <span class="tag-ok" id="outAccuracy">98.2% Accuracy</span>
+          </div>
+          <div class="m-card">
+            <small>Peak Load (980 N Cell Limit)</small>
+            <strong id="outForce">422.3 N</strong>
+            <span class="tag-ok" id="outSafety">43% of Cell</span>
+          </div>
+          <div class="m-card">
+            <small>Max Elongation / Strain</small>
+            <strong id="outStrain">1.1000 (110%)</strong>
+            <span style="font-size:0.75rem; color:var(--slate);" id="outDisp">27.50 mm travel</span>
+          </div>
+          <div class="m-card">
+            <small>Cross-Sectional Area (A₀)</small>
+            <strong id="outArea">14.34 mm²</strong>
+            <span style="font-size:0.75rem; color:var(--slate);">σ = F / A₀</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTENSOMETER ACCURACY & HISTORICAL TEST RECORD LOGBOOK -->
+  <section id="logbook-sec" class="card">
+    <div class="wb-top">
+      <div>
+        <h2 style="font-size:1.45rem; font-weight:800;">Extensometer Accuracy & Test Record Logbook</h2>
+        <p style="color:var(--slate); font-size:0.9rem;">Persistent record of experimental runs taken on the PIEAS Digital Extensometer—tracking repeatability, load-cell utilization, and overall machine measurement accuracy.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn" onclick="exportMasterCSV()">📥 Export Master Logbook (.CSV)</button>
+        <button class="btn btn-outline" onclick="clearLogbook()">Clear Custom Runs</button>
+      </div>
+    </div>
+
+    <div class="log-summary">
+      <div class="log-kpi"><span>Total Recorded Runs</span><strong id="logTotalRuns">3</strong></div>
+      <div class="log-kpi"><span>Mean Machine Accuracy</span><strong id="logMeanAcc" style="color:var(--emerald);">97.8%</strong></div>
+      <div class="log-kpi"><span>Mean Error Deviation</span><strong id="logMeanErr">2.2%</strong></div>
+      <div class="log-kpi"><span>Max Recorded Force</span><strong id="logMaxForce">430.2 N</strong></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Run ID / File</th>
+            <th>Date</th>
+            <th>Material / Specimen</th>
+            <th>Area (mm²)</th>
+            <th>Peak Force (N)</th>
+            <th>Measured UTS (MPa)</th>
+            <th>Reference UTS (MPa)</th>
+            <th>Accuracy (%)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE HARDWARE & PCB EXPLORER -->
+  <section id="hw-explorer" class="card">
+    <div class="sec-head">
+      <h2>Interactive Electromechanical System Explorer</h2>
+      <p>Click any subsystem below to inspect its mechanical design, Ansys FEA verification, sensor resolution, or custom PCB pinout.</p>
+    </div>
+
+    <div class="hw-grid">
+      <div class="hw-list">
+        <button class="hw-btn active" onclick="showHW(0, this)">
+          <strong>1. Al6061-T6 Frame & Sliding Plate</strong>
+          <span>Creo / SolidWorks CAD + Ansys Workbench FEA</span>
+        </button>
+        <button class="hw-btn" onclick="showHW(1, this)">
+          <strong>2. SFU1605 Ball Screw & 600 W Geared Drive</strong>
+          <span>5 mm lead • 1:20 gear reduction • 500 mm/min feed</span>
+        </button>
+        <button class="hw-btn" onclick="showHW(2, this)">
+          <strong>3. 100 kg S-Type Load Cell & 2400 PPR Encoder</strong>
+          <span>HX711 24-bit ADC • 0.002083 mm/pulse resolution</span>
+        </button>
+        <button class="hw-btn" onclick="showHW(3, this)">
+          <strong>4. Custom Single-Sided Interconnect PCB</strong>
+          <span>Arduino Due (3.3 V) • Isolated PWM Motor Control</span>
+        </button>
+        <button class="hw-btn" onclick="showHW(4, this)">
+          <strong>5. 3.5" TFT UI & Pure-Physics C++ Firmware</strong>
+          <span>480×320 Display • 4×4 Keypad • CSV + BMP SD Logger</span>
+        </button>
+      </div>
+
+      <div class="hw-detail" id="hwDetailPane"></div>
+    </div>
+  </section>
+
+  <!-- PRE-TEST LOAD-CELL SAFETY PLANNER -->
+  <section id="safety-calc" class="card">
+    <div class="sec-head">
+      <h2>Pre-Test Load-Cell Safety & Overload Planner</h2>
+      <p>Verify before clamping a specimen that its expected breaking force stays safely within the installed <b>100 kg (980 N) S-type load cell</b> (and 3302.5 N structural frame rating).</p>
+    </div>
+    <div class="calc-grid">
+      <div class="f-group">
+        <label>Specimen Width b (mm)</label>
+        <input type="number" id="cW" value="7.17" step="0.1" oninput="calcSafety()" />
+      </div>
+      <div class="f-group">
+        <label>Specimen Thickness t (mm)</label>
+        <input type="number" id="cT" value="2.0" step="0.1" oninput="calcSafety()" />
+      </div>
+      <div class="f-group">
+        <label>Expected Material UTS (MPa)</label>
+        <input type="number" id="cUTS" value="30" step="1" oninput="calcSafety()" />
+      </div>
+    </div>
+    <div class="calc-res" id="safetyBanner"></div>
+  </section>
+
+  <footer>
+    <strong>Mujtaba Hassan & Muhammad Khizer Khan</strong> • Supervised by <strong>Dr. Zahid Iqbal</strong><br>
+    Department of Mechanical Engineering, Pakistan Institute of Engineering & Applied Sciences (PIEAS), Nilore, Islamabad
+  </footer>
+
+</div>
+
+<script>
+  // Optional: Paste a Google Apps Script Web App URL here to also sync every saved run to a central Google Sheet
+  const CLOUD_WEBHOOK_URL = "";
+
+  let graphMode = 'ss';
+  let rawDisp = [];
+  let rawForce = [];
+  let activeFileName = "THESIS_BENCHMARK.CSV";
+  let currentSummary = {};
+
+  const presets = {
+    rubber:    { w: 7.17, t: 2.00, l0: 25.0, uts: 30.0, name: "Vulcanised Rubber (ASTM D412)" },
+    astm_d412: { w: 6.00, t: 2.00, l0: 33.0, uts: 25.0, name: "Elastomer Die C (ASTM D412)" },
+    astm_d638: { w: 13.0, t: 3.20, l0: 50.0, uts: 26.0, name: "HDPE Polymer (ASTM D638)" }
+  };
+
+  // Default baseline validation records from PIEAS lab testing
+  const defaultRecords = [
+    { id: "TEST_001.CSV", date: "2026-10-14", material: "Vulcanised Rubber (Run 1)", area: 14.34, force: 422.3, measUTS: 29.45, refUTS: 30.0, accuracy: 98.2, builtin: true },
+    { id: "TEST_002.CSV", date: "2026-10-16", material: "Vulcanised Rubber (Run 2)", area: 14.34, force: 438.8, measUTS: 30.60, refUTS: 30.0, accuracy: 98.0, builtin: true },
+    { id: "TEST_003.CSV", date: "2026-10-21", material: "Silicone Elastomer Strip",  area: 12.00, force: 99.1,  measUTS: 8.26,  refUTS: 8.50, accuracy: 97.2, builtin: true }
+  ];
+
+  function getLogRecords() {
+    const saved = JSON.parse(localStorage.getItem("pieas_utm_records") || "[]");
+    return [...defaultRecords, ...saved];
+  }
+
+  function renderLogbook() {
+    const records = getLogRecords();
+    const tbody = document.getElementById("logTableBody");
+    tbody.innerHTML = "";
+
+    let accSum = 0;
+    let maxF = 0;
+
+    records.forEach((r, idx) => {
+      accSum += r.accuracy;
+      if (r.force > maxF) maxF = r.force;
+      const errPct = (100 - r.accuracy).toFixed(1);
+      const customIdx = idx - defaultRecords.length;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${r.id}</strong></td>
+        <td>${r.date}</td>
+        <td>${r.material}</td>
+        <td>${r.area.toFixed(2)}</td>
+        <td>${r.force.toFixed(1)} N</td>
+        <td>${r.measUTS.toFixed(2)} MPa</td>
+        <td>${r.refUTS.toFixed(2)} MPa</td>
+        <td><span class="${r.accuracy >= 92 ? 'tag-ok' : 'tag-warn'}">${r.accuracy.toFixed(1)}% (${errPct}% err)</span></td>
+        <td>${r.builtin ? '<span style="color:var(--muted);font-size:0.76rem;">Baseline</span>' : `<button class="del-btn" onclick="deleteRun(${customIdx})">Delete</button>`}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const meanAcc = records.length ? (accSum / records.length) : 0;
+    document.getElementById("logTotalRuns").textContent = records.length;
+    document.getElementById("logMeanAcc").textContent = `${meanAcc.toFixed(1)}%`;
+    document.getElementById("logMeanErr").textContent = `${(100 - meanAcc).toFixed(1)}%`;
+    document.getElementById("logMaxForce").textContent = `${maxF.toFixed(1)} N`;
+  }
+
+  function saveCurrentRunToLogbook() {
+    const matName = document.getElementById("inMatName").value.trim() || "Custom Specimen";
+    const today = new Date().toISOString().split("T")[0];
+    const newRecord = {
+      id: activeFileName,
+      date: today,
+      material: matName,
+      area: currentSummary.area,
+      force: currentSummary.maxForce,
+      measUTS: currentSummary.maxStress,
+      refUTS: currentSummary.refUTS,
+      accuracy: currentSummary.accuracy,
+      builtin: false
+    };
+
+    const saved = JSON.parse(localStorage.getItem("pieas_utm_records") || "[]");
+    saved.push(newRecord);
+    localStorage.setItem("pieas_utm_records", JSON.stringify(saved));
+    renderLogbook();
+
+    if (CLOUD_WEBHOOK_URL) {
+      fetch(CLOUD_WEBHOOK_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(newRecord) }).catch(() => {});
+    }
+
+    alert(`Saved "${activeFileName}" (${currentSummary.accuracy.toFixed(1)}% accuracy) to the Extensometer Record Logbook!`);
+  }
+
+  function deleteRun(customIdx) {
+    const saved = JSON.parse(localStorage.getItem("pieas_utm_records") || "[]");
+    saved.splice(customIdx, 1);
+    localStorage.setItem("pieas_utm_records", JSON.stringify(saved));
+    renderLogbook();
+  }
+
+  function clearLogbook() {
+    localStorage.removeItem("pieas_utm_records");
+    renderLogbook();
+  }
+
+  function exportMasterCSV() {
+    const records = getLogRecords();
+    let csv = "Run_ID,Date,Material,Area_mm2,Peak_Force_N,Measured_UTS_MPa,Reference_UTS_MPa,Accuracy_Pct\n";
+    records.forEach(r => {
+      csv += `"${r.id}","${r.date}","${r.material}",${r.area.toFixed(2)},${r.force.toFixed(1)},${r.measUTS.toFixed(2)},${r.refUTS.toFixed(2)},${r.accuracy.toFixed(1)}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "PIEAS_Extensometer_Master_Logbook.csv";
+    a.click();
+  }
+
+  const hwData = [
+    {
+      title: "Al6061-T6 Frame & Sliding Plate (Ansys FEA Verified)",
+      desc: "All primary structural components are machined from corrosion-resistant Al6061-T6 alloy. Finite Element Analysis in Ansys Workbench under worst-case 3302.5 N compression confirmed a safety factor of ~5.0.",
+      specs: [
+        ["Material & Yield Strength", "Al6061-T6 Alloy (275 MPa Yield Strength)"],
+        ["Max Frame Stress (FEA)", "52.15 MPa Tension / -43.71 MPa Compression"],
+        ["Max Slider Stress (FEA)", "43.36 MPa Tension / -50.23 MPa Compression"],
+        ["Guide & Support Bearings", "Dual 10 mm linear guide rods + 12 mm ball bearing"]
+      ]
+    },
+    {
+      title: "SFU1605 Ball Screw & 600 W Geared DC Motor",
+      desc: "Translates rotary motor torque into smooth, low-friction linear carriage travel in both tension and compression without back-driving under load.",
+      specs: [
+        ["Ball Screw Specification", "SFU1605 (16 mm major dia, 5 mm lead, 415 mm length)"],
+        ["Motor & Gearbox", "600 W DC Motor coupled to 1:20 reduction gearbox"],
+        ["Design Torque & Power", "13.94 N·m required torque / 145.98 W at 100 rpm"],
+        ["Linear Crosshead Speed", "500 mm/min (8.33 mm/s) at 100 rpm screw speed"]
+      ]
+    },
+    {
+      title: "100 kg S-Type Load Cell & 2400 PPR Optical Encoder",
+      desc: "Dual-sensor instrumentation captures axial load and carriage displacement simultaneously at native 3.3 V logic levels without external voltage level shifters.",
+      specs: [
+        ["Load Cell Sensor", "100 kg (980 N) S-Type Strain Gauge + HX711 24-bit ADC"],
+        ["Overload Ratings", "120% Safe Overload (1176 N) / 150% Ultimate Overload"],
+        ["Rotary Encoder", "2400 PPR Incremental Quadrature (NPN Open Collector)"],
+        ["Linear Travel Resolution", "5 mm / 2400 pulses = 0.002083 mm per pulse"]
+      ]
+    },
+    {
+      title: "Custom Single-Sided Interconnect PCB & Power Isolation",
+      desc: "Eliminated the unreliable jumper-wire prototype by routing and etching a single-sided PCB with 45° copper traces and modular plug-in headers.",
+      specs: [
+        ["Microcontroller", "Arduino Due (Atmel SAM3X8E ARM Cortex-M3, 84 MHz, 3.3 V)"],
+        ["Sensor & Keypad Pins", "Encoder: D38/D36 | HX711: D42/D40 | Keypad: D44–D51"],
+        ["SD Card Interface", "Software SPI on Pins D10 (CS), D11 (MOSI), D12 (MISO), D13 (SCK)"],
+        ["Motor Power Isolation", "Stand-alone PWM speed controller with MOSFET heat sinks & relays"]
+      ]
+    },
+    {
+      title: "3.5-Inch TFT Interface & Pure-Physics C++ Firmware",
+      desc: "State-machine firmware guides operators through mode selection, SD verification, automatic load-cell taring, live split-screen plotting, and dual-format file export.",
+      specs: [
+        ["Display & Input", "3.5\" TFT LCD (480×320 landscape, ILI9486) + 4×4 Matrix Keypad"],
+        ["Live Split-Screen Views", "Toggle between 8-row Data Table (Key 1) & Stress-Strain Plot (Key 2)"],
+        ["Live Dashboard Metrics", "Peak Force (N), Peak Stress (MPa), Speed (mm/min), Load Cell %"],
+        ["Automated SD Card Export", "Sequential TEST_XXX.CSV + 24-bit .BMP screen capture per test"]
+      ]
+    }
+  ];
+
+  const chart = new Chart(document.getElementById('utmChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      datasets: [{
+        label: 'Engineering Stress–Strain Curve',
+        data: [],
+        borderColor: '#1d4ed8',
+        backgroundColor: 'rgba(29, 78, 216, 0.10)',
+        borderWidth: 2.8,
+        pointRadius: 3.8,
+        fill: true,
+        tension: 0.22
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { type: 'linear', title: { display: true, text: 'Engineering Strain (ε = ΔL / L₀)', font: { weight: 'bold' } } },
+        y: { title: { display: true, text: 'Engineering Stress (σ = F / A₀) [MPa]', font: { weight: 'bold' } } }
+      }
+    }
+  });
+
+  function setGraphMode(mode) {
+    graphMode = mode;
+    document.getElementById('btnStressStrain').classList.toggle('active', mode === 'ss');
+    document.getElementById('btnForceDisp').classList.toggle('active', mode === 'fd');
+    chart.options.scales.x.title.text = mode === 'ss' ? 'Engineering Strain (ε = ΔL / L₀)' : 'Carriage Displacement ΔL (mm)';
+    chart.options.scales.y.title.text = mode === 'ss' ? 'Engineering Stress (σ = F / A₀) [MPa]' : 'Axial Force F (N)';
+    chart.data.datasets[0].label = mode === 'ss' ? 'Engineering Stress–Strain (MPa)' : 'Force vs. Displacement (N)';
+    processData();
+  }
+
+  function applyGeomPreset() {
+    const val = document.getElementById('geomPreset').value;
+    if (presets[val]) {
+      document.getElementById('inW').value = presets[val].w;
+      document.getElementById('inT').value = presets[val].t;
+      document.getElementById('inL0').value = presets[val].l0;
+      document.getElementById('inRefUTS').value = presets[val].uts;
+      document.getElementById('inMatName').value = presets[val].name;
+    }
+    processData();
+  }
+
+  function loadThesisDataset() {
+    document.getElementById('geomPreset').value = 'rubber';
+    applyGeomPreset();
+    activeFileName = "TEST_001.CSV";
+    rawDisp  = [0.0, 1.25, 2.50, 5.00, 8.75, 12.50, 16.25, 20.00, 23.75, 27.50];
+    rawForce = [0.0, 19.8, 39.5, 77.4, 135.2, 194.0, 254.5, 315.8, 373.4, 422.3];
+    document.getElementById('activeFileLabel').textContent = 'Active: PIEAS Vulcanised Rubber Validation Run (10 samples)';
+    processData();
+  }
+
+  function processData() {
+    const w = parseFloat(document.getElementById('inW').value) || 1;
+    const t = parseFloat(document.getElementById('inT').value) || 1;
+    const l0 = parseFloat(document.getElementById('inL0').value) || 1;
+    const refUTS = parseFloat(document.getElementById('inRefUTS').value) || 1;
+    const area = w * t;
+
+    const pts = [];
+    let maxStress = 0, maxForce = 0, maxStrain = 0, maxDisp = 0;
+
+    for (let i = 0; i < rawDisp.length; i++) {
+      const disp = rawDisp[i];
+      const force = rawForce[i];
+      const strain = disp / l0;
+      const stress = force / area;
+
+      if (force > maxForce) maxForce = force;
+      if (disp > maxDisp) maxDisp = disp;
+      if (strain > maxStrain) maxStrain = strain;
+      if (stress > maxStress) maxStress = stress;
+
+      pts.push(graphMode === 'ss' ? { x: strain, y: stress } : { x: disp, y: force });
+    }
+
+    chart.data.datasets[0].data = pts;
+    chart.update();
+
+    const utsErr = Math.abs((maxStress - refUTS) / refUTS) * 100;
+    const accuracy = Math.max(0, 100 - utsErr);
+
+    currentSummary = { area, maxForce, maxStress, refUTS, accuracy };
+
+    document.getElementById('outUTS').textContent = `${maxStress.toFixed(2)} MPa`;
+    const accTag = document.getElementById('outAccuracy');
+    accTag.textContent = `${accuracy.toFixed(1)}% Accuracy (${utsErr.toFixed(1)}% err)`;
+    accTag.className = accuracy >= 92 ? 'tag-ok' : 'tag-warn';
+
+    document.getElementById('outForce').textContent = `${maxForce.toFixed(1)} N`;
+    const pctCap = (maxForce / 980) * 100;
+    const safeTag = document.getElementById('outSafety');
+    safeTag.textContent = maxForce <= 980 ? `${pctCap.toFixed(0)}% of 980 N Cell` : `EXCEEDS 980 N CELL!`;
+    safeTag.className = maxForce <= 980 ? 'tag-ok' : 'tag-warn';
+
+    document.getElementById('outStrain').textContent = `${maxStrain.toFixed(4)} (${(maxStrain * 100).toFixed(1)}%)`;
+    document.getElementById('outDisp').textContent = `${maxDisp.toFixed(2)} mm travel`;
+    document.getElementById('outArea').textContent = `${area.toFixed(2)} mm²`;
+  }
+
+  document.getElementById('csvUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    activeFileName = file.name;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const lines = evt.target.result.trim().split('\n').slice(1);
+      const d = [], f = [];
+      lines.forEach(line => {
+        const c = line.split(',');
+        if (c.length >= 3 && !isNaN(parseFloat(c[1])) && !isNaN(parseFloat(c[2]))) {
+          d.push(parseFloat(c[1]));
+          f.push(parseFloat(c[2]));
+        }
+      });
+      if (d.length > 0) {
+        rawDisp = d;
+        rawForce = f;
+        document.getElementById('activeFileLabel').textContent = `Loaded SD Card CSV: ${file.name} (${d.length} samples)`;
+        processData();
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function showHW(idx, btn) {
+    document.querySelectorAll('.hw-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const item = hwData[idx];
+    const rows = item.specs.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('');
+    document.getElementById('hwDetailPane').innerHTML = `
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <table class="hw-specs">${rows}</table>
+    `;
+  }
+
+  function calcSafety() {
+    const w = parseFloat(document.getElementById('cW').value) || 0;
+    const t = parseFloat(document.getElementById('cT').value) || 0;
+    const uts = parseFloat(document.getElementById('cUTS').value) || 0;
+    const area = w * t;
+    const force = area * uts;
+    const banner = document.getElementById('safetyBanner');
+
+    if (force <= 980) {
+      banner.style.background = 'var(--emerald-soft)';
+      banner.style.border = '1px solid #a7f3d0';
+      banner.style.color = '#065f46';
+      banner.innerHTML = `✅ SAFE FOR 100 KG LOAD CELL: Cross-Section Area = ${area.toFixed(2)} mm² | Expected Peak Force = <b>${force.toFixed(1)} N</b> (${((force/980)*100).toFixed(1)}% of 980 N rated capacity).`;
+    } else if (force <= 1176) {
+      banner.style.background = 'var(--amber-soft)';
+      banner.style.border = '1px solid #fde68a';
+      banner.style.color = '#92400e';
+      banner.innerHTML = `⚠️ CAUTION (SAFE OVERLOAD ZONE): Expected Peak Force = <b>${force.toFixed(1)} N</b> exceeds the 980 N rated capacity (within 1176 N safe overload). Reduce specimen width or thickness.`;
+    } else {
+      banner.style.background = 'var(--red-soft)';
+      banner.style.border = '1px solid #fecaca';
+      banner.style.color = '#991b1b';
+      banner.innerHTML = `🛑 STOP — EXCEEDS LOAD CELL LIMIT: Expected Force = <b>${force.toFixed(1)} N</b> exceeds the 1176 N sensor overload limit (though safely within the 3302.5 N Al6061 frame capacity).`;
+    }
+  }
+
+  loadThesisDataset();
+  renderLogbook();
+  showHW(0, document.querySelector('.hw-btn'));
+  calcSafety();
+</script>
+</body>
+</html>
