@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PCB-Based Digital Extensometer | PIEAS Precision Engineering Showcase</title>
+  <title>Mujtaba Hassan | PCB-Based Digital Extensometer — PIEAS Engineering Dossier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,7 +12,6 @@
     :root {
       --bg: #eef1f5;
       --surface: #eef1f5;
-      --surface-bright: #f6f8fb;
       --ink: #111827;
       --slate: #4b5563;
       --muted: #6b7280;
@@ -23,7 +22,6 @@
       --amber: #b45309;
       --red: #b91c1c;
 
-      /* Tactile Neumorphic Shadows */
       --neu-out: -7px -7px 16px rgba(255, 255, 255, 0.88), 7px 7px 16px rgba(163, 177, 198, 0.52);
       --neu-out-sm: -4px -4px 10px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(163, 177, 198, 0.45);
       --neu-in: inset -4px -4px 10px rgba(255, 255, 255, 0.85), inset 4px 4px 10px rgba(163, 177, 198, 0.52);
@@ -43,10 +41,10 @@
     .serif { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Top Minimalist Bar */
+    /* Top Minimalist Navigation */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(238, 241, 245, 0.86);
+      background: rgba(238, 241, 245, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(163, 177, 198, 0.3);
     }
@@ -59,14 +57,18 @@
       width: 10px; height: 10px; border-radius: 50%; background: var(--emerald);
       box-shadow: 0 0 8px var(--emerald);
     }
-    .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; }
-    .nav-pills { display: flex; gap: 0.65rem; }
+    .brand-title { font-weight: 800; font-size: 0.94rem; letter-spacing: -0.01em; }
+    .nav-pills { display: flex; gap: 0.55rem; align-items: center; }
     .nav-pills a {
       text-decoration: none; color: var(--slate); font-size: 0.82rem; font-weight: 700;
-      padding: 0.45rem 0.9rem; border-radius: 10px; transition: 0.2s;
+      padding: 0.45rem 0.85rem; border-radius: 10px; transition: 0.2s;
     }
     .nav-pills a:hover { color: var(--cobalt); box-shadow: var(--neu-out-sm); }
-    @media (max-width: 820px) { .nav-pills { display: none; } }
+    .nav-pills a.nav-cta {
+      background: var(--cobalt); color: #fff; box-shadow: var(--neu-out-sm);
+    }
+    .nav-pills a.nav-cta:hover { background: #1e40af; color: #fff; }
+    @media (max-width: 880px) { .nav-pills { display: none; } }
 
     .wrap { max-width: 1220px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 
@@ -83,7 +85,6 @@
       padding: 2rem;
       box-shadow: var(--neu-out);
       border: var(--border-hi);
-      transition: transform 0.25s ease;
     }
     .span-12 { grid-column: span 12; }
     .span-8  { grid-column: span 8; }
@@ -102,49 +103,50 @@
       padding: 0.38rem 0.9rem; border-radius: 999px;
       box-shadow: var(--neu-in);
       font-size: 0.74rem; font-weight: 700; color: var(--cobalt);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
     h1.hero-display {
-      font-size: clamp(2.4rem, 4.4vw, 3.65rem);
-      line-height: 1.04;
+      font-size: clamp(2.35rem, 4.3vw, 3.55rem);
+      line-height: 1.05;
       font-weight: 400;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       color: var(--ink);
     }
     h1.hero-display em { color: var(--cobalt); font-style: italic; }
-    .lead { font-size: 1.02rem; color: var(--slate); max-width: 62ch; margin-bottom: 1.5rem; }
+    .lead { font-size: 1rem; color: var(--slate); max-width: 64ch; margin-bottom: 1.4rem; }
 
     /* Tactile Neumorphic Buttons */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.6rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.45rem; }
     .neu-btn {
       background: var(--surface); border: var(--border-hi);
       box-shadow: var(--neu-out-sm); color: var(--ink);
-      padding: 0.72rem 1.3rem; border-radius: 14px;
-      font-weight: 700; font-size: 0.86rem; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.68rem 1.2rem; border-radius: 14px;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
       transition: all 0.18s ease;
     }
     .neu-btn:hover { color: var(--cobalt); transform: translateY(-1px); }
-    .neu-btn:active, .neu-btn.pressed { box-shadow: var(--neu-in); transform: translateY(0); color: var(--cobalt); }
+    .neu-btn:active { box-shadow: var(--neu-in); transform: translateY(0); }
     .neu-btn.primary { background: var(--cobalt); color: #fff; border: none; }
     .neu-btn.primary:hover { background: #1e40af; color: #fff; }
     .neu-btn.emerald { background: var(--emerald); color: #fff; border: none; }
     .neu-btn.emerald:hover { background: #065f46; color: #fff; }
 
     .author-strip {
-      display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.15rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem; padding-top: 1.15rem;
       border-top: 1px solid rgba(163, 177, 198, 0.35);
-      font-size: 0.84rem; color: var(--slate);
+      font-size: 0.82rem; color: var(--slate);
     }
-    .author-strip strong { color: var(--ink); display: block; font-size: 0.9rem; }
+    .author-strip strong { color: var(--ink); display: block; font-size: 0.88rem; }
 
     /* INTERACTIVE TFT LCD HARDWARE SIMULATOR BEZEL */
     .tft-bezel {
       background: #dfe4ec;
       border-radius: 22px;
-      padding: 1.1rem;
+      padding: 1.05rem;
       box-shadow: var(--neu-in);
-      display: flex; flex-direction: column; gap: 0.85rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
     }
     .tft-header-bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -163,10 +165,7 @@
       display: flex; justify-content: space-between; align-items: center;
       font-size: 0.78rem; font-weight: 700;
     }
-    .tft-body {
-      display: grid; grid-template-columns: 1.55fr 1fr;
-      min-height: 195px;
-    }
+    .tft-body { display: grid; grid-template-columns: 1.55fr 1fr; min-height: 190px; }
     .tft-plot-area { padding: 0.65rem; border-right: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between; }
     .tft-stats-area { padding: 0.65rem; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.72rem; }
     .tft-stat-item span { display: block; color: #94a3b8; font-size: 0.64rem; }
@@ -191,7 +190,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .spec-pod .k-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .spec-pod .k-val { font-size: 1.55rem; font-weight: 800; color: var(--cobalt); margin: 0.25rem 0; }
+    .spec-pod .k-val { font-size: 1.5rem; font-weight: 800; color: var(--cobalt); margin: 0.25rem 0; }
     .spec-pod .k-sub { font-size: 0.78rem; color: var(--slate); }
 
     /* PKR 45,000 Cost Disruptor */
@@ -216,6 +215,18 @@
       font-size: 0.84rem; font-weight: 600;
     }
     .bom-line span:last-child { color: var(--cobalt); font-weight: 700; }
+
+    /* Engineering Deep Dive Cards */
+    .deep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .deep-card {
+      border-radius: 18px; padding: 1.25rem; box-shadow: var(--neu-out-sm);
+      border: var(--border-hi); display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .deep-card .tag { font-size: 0.7rem; font-weight: 800; color: var(--cobalt); text-transform: uppercase; }
+    .deep-card h4 { font-size: 1.02rem; color: var(--ink); }
+    .deep-card p { font-size: 0.85rem; color: var(--slate); }
+    .deep-card ul { padding-left: 1.05rem; font-size: 0.82rem; color: var(--ink); }
+    .deep-card li { margin-bottom: 0.25rem; }
 
     /* Hardware Subsystem Selector */
     .hw-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
@@ -302,13 +313,26 @@
       box-shadow: var(--neu-in); font-size: 0.9rem; font-weight: 600;
     }
 
+    /* Dedicated Contact Bento */
+    .contact-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.75rem; align-items: center;
+    }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-cards { display: grid; gap: 0.85rem; }
+    .c-pill-box {
+      border-radius: 16px; padding: 1rem 1.2rem; box-shadow: var(--neu-out-sm);
+      border: var(--border-hi); display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .c-pill-box small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .c-pill-box strong { font-size: 1rem; color: var(--ink); }
+
     footer {
       text-align: center; color: var(--muted); font-size: 0.84rem;
-      margin-top: 2.5rem; padding-top: 1.5rem;
+      margin-top: 2rem; padding-top: 1rem;
     }
 
     @media print {
-      header, .btn-row, .drop-area, #bento-hardware, #bento-cost, #bento-logbook, #bento-safety, footer { display: none !important; }
+      header, .btn-row, .drop-area, #bento-hardware, #bento-deep, #bento-cost, #bento-logbook, #bento-safety, #bento-contact, footer { display: none !important; }
       body { background: #fff; }
       .tile { box-shadow: none; border: 1px solid #ccc; }
     }
@@ -323,11 +347,11 @@
       <span class="brand-title">PIEAS DIGITAL EXTENSOMETER <span class="mono" style="color:var(--cobalt); font-size:0.8rem;">[UTM-01]</span></span>
     </div>
     <nav class="nav-pills">
-      <a href="#bento-cost">PKR 45K Engineering</a>
-      <a href="#bento-hardware">Hardware & PCB</a>
+      <a href="#bento-cost">PKR 45K Build</a>
+      <a href="#bento-deep">Engineering Specs</a>
       <a href="#bento-analyzer">SD Card Lab Analyzer</a>
       <a href="#bento-logbook">Accuracy Logbook</a>
-      <a href="#bento-safety">Safety Margin</a>
+      <a href="#bento-contact" class="nav-cta">Contact Engineer</a>
     </nav>
   </div>
 </header>
@@ -340,11 +364,12 @@
       <div class="issue-tag mono">INSTRUMENTATION DOSSIER • PIEAS ISLAMABAD</div>
       <h1 class="hero-display serif">Precision Material Testing Engineered at <em>PKR 45,000</em>.</h1>
       <p class="lead">
-        A standalone electromechanical tensile &amp; compression testing system built from the ground up—combining an Ansys-verified Al6061-T6 frame, SFU1605 ball-screw drive, custom single-sided interconnect PCB, and pure-physics Arduino Due SD data acquisition.
+        A standalone electromechanical tensile &amp; compression testing machine built from the ground up—combining an Ansys-verified Al6061-T6 frame, SFU1605 ball-screw drive, custom single-sided interconnect PCB, and pure-physics Arduino Due SD data acquisition.
       </p>
       <div class="btn-row">
         <a href="#bento-analyzer" class="neu-btn primary">Launch SD Card Workstation ↓</a>
-        <button class="neu-btn" onclick="window.print()">🖨️ Export Lab Test Certificate</button>
+        <a href="#bento-contact" class="neu-btn emerald">📞 Contact Mujtaba Hassan</a>
+        <button class="neu-btn" onclick="window.print()">🖨️ Print Lab Certificate</button>
       </div>
       <div class="author-strip">
         <div>
@@ -354,6 +379,10 @@
         <div>
           <span>Supervised By</span>
           <strong>Dr. Zahid Iqbal • Dept. of Mechanical Engineering, PIEAS</strong>
+        </div>
+        <div>
+          <span>Direct Contact</span>
+          <strong class="mono" style="font-size:0.82rem;">0310-1528749 • 434mujtaba@gmail.com</strong>
         </div>
       </div>
     </div>
@@ -462,25 +491,79 @@
     </div>
   </div>
 
-  <!-- ROW 3: INTERACTIVE ELECTROMECHANICAL & PCB EXPLORER -->
+  <!-- ROW 3: COMPREHENSIVE PROJECT ENGINEERING DETAILS (4 PILLARS) -->
+  <div class="bento" id="bento-deep">
+    <div class="tile span-12">
+      <h2 class="sec-title serif">Complete Technical &amp; Mathematical Architecture</h2>
+      <p class="sec-sub">Detailed breakdown of structural mechanics, kinematics, custom single-sided PCB design, and pure-physics embedded data acquisition.</p>
+
+      <div class="deep-grid">
+        <div class="deep-card">
+          <span class="tag mono">01 • Structural &amp; FEA Verification</span>
+          <h4>Al6061-T6 Frame &amp; Guide Assembly</h4>
+          <p>Modelled in Creo &amp; SolidWorks and verified in Ansys Workbench under worst-case 3302.5 N compressive loading.</p>
+          <ul>
+            <li><b>Frame Stress:</b> 52.15 MPa max tension / -43.71 MPa compression.</li>
+            <li><b>Slider Plate:</b> 43.36 MPa tension / -50.23 MPa compression on dual 10 mm linear guide rods.</li>
+            <li><b>Safety Factor:</b> FoS ≈ 5.0 against 275 MPa alloy yield strength.</li>
+          </ul>
+        </div>
+
+        <div class="deep-card">
+          <span class="tag mono">02 • Power Transmission Kinematics</span>
+          <h4>SFU1605 Ball Screw &amp; 1:20 Geared Drive</h4>
+          <p>Converts high-speed motor rotation into smooth, non-backdriving linear crosshead travel.</p>
+          <ul>
+            <li><b>Screw Geometry:</b> 16 mm nominal dia, 5 mm lead, 415 mm length.</li>
+            <li><b>Actuation:</b> 600 W DC motor + 1:20 gearbox (13.94 N·m required torque).</li>
+            <li><b>Feed Velocity:</b> 500 mm/min (8.33 mm/s) at 100 rpm screw speed.</li>
+          </ul>
+        </div>
+
+        <div class="deep-card">
+          <span class="tag mono">03 • Custom Single-Sided PCB</span>
+          <h4>3.3 V Native DAQ &amp; Motor Isolation</h4>
+          <p>Eliminated prototype breadboard vibration failures with an in-house etched single-sided PCB using 45° copper traces.</p>
+          <ul>
+            <li><b>MCU Core:</b> Arduino Due (SAM3X8E ARM Cortex-M3, 84 MHz, 3.3 V).</li>
+            <li><b>Pin Mapping:</b> Encoder D38/D36 (Interrupts), HX711 D42/D40, SD SPI D10–D13.</li>
+            <li><b>Safety Isolation:</b> Stand-alone PWM speed controller with MOSFET heat sinks &amp; relays.</li>
+          </ul>
+        </div>
+
+        <div class="deep-card">
+          <span class="tag mono">04 • Pure-Physics Embedded Firmware</span>
+          <h4>Material-Independent Real-Time DAQ</h4>
+          <p>Computes pure sensor physics with zero hardcoded metal assumptions—valid for elastomers, polymers, and metals alike.</p>
+          <ul>
+            <li><b>Direct Equations:</b> σ = F / A₀ (MPa) and ε = ΔL / L₀ (0.002083 mm/pulse).</li>
+            <li><b>Live Telemetry:</b> Peak Force, Peak Stress, Crosshead Speed (mm/min), and Load Cell %.</li>
+            <li><b>Dual Export:</b> Saves sequential <code>TEST_XXX.CSV</code> &amp; 24-bit <code>.BMP</code> plot screenshots.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: INTERACTIVE SUBSYSTEM PINOUT & SPEC INSPECTOR -->
   <div class="bento" id="bento-hardware">
     <div class="tile span-12">
-      <h2 class="sec-title serif">Electromechanical &amp; Custom PCB Architecture</h2>
-      <p class="sec-sub">Inspect every subsystem engineered across SolidWorks/Creo CAD, Ansys FEA, single-sided PCB routing, and pure-physics C++ firmware.</p>
+      <h2 class="sec-title serif">Interactive Subsystem &amp; Pinout Inspector</h2>
+      <p class="sec-sub">Select any module below to inspect exact hardware ratings, wiring interfaces, and design parameters.</p>
 
       <div class="hw-tabs">
         <button class="hw-pill active" onclick="selectHW(0, this)">01 • Al6061-T6 Frame &amp; FEA</button>
         <button class="hw-pill" onclick="selectHW(1, this)">02 • SFU1605 Ball Screw &amp; Drive</button>
         <button class="hw-pill" onclick="selectHW(2, this)">03 • Load Cell &amp; 2400 PPR Encoder</button>
         <button class="hw-pill" onclick="selectHW(3, this)">04 • Custom Single-Sided PCB</button>
-        <button class="hw-pill" onclick="selectHW(4, this)">05 • Pure-Physics C++ Firmware</button>
+        <button class="hw-pill" onclick="selectHW(4, this)">05 • TFT UI &amp; SD Logger</button>
       </div>
 
       <div class="hw-stage" id="hwStage"></div>
     </div>
   </div>
 
-  <!-- ROW 4: SD CARD LAB ANALYZER WORKSTATION -->
+  <!-- ROW 5: SD CARD LAB ANALYZER WORKSTATION -->
   <div class="bento" id="bento-analyzer">
     <div class="tile span-12">
       <div class="wb-header">
@@ -583,7 +666,7 @@
     </div>
   </div>
 
-  <!-- ROW 5: EXTENSOMETER ACCURACY & TEST RECORD LOGBOOK -->
+  <!-- ROW 6: EXTENSOMETER ACCURACY & TEST RECORD LOGBOOK -->
   <div class="bento" id="bento-logbook">
     <div class="tile span-12">
       <div class="wb-header">
@@ -625,7 +708,7 @@
     </div>
   </div>
 
-  <!-- ROW 6: PRE-TEST LOAD-CELL SAFETY MARGIN PLANNER -->
+  <!-- ROW 7: PRE-TEST LOAD-CELL SAFETY MARGIN PLANNER -->
   <div class="bento" id="bento-safety">
     <div class="tile span-12">
       <h2 class="sec-title serif">Pre-Test Load-Cell Safety Margin Calculator</h2>
@@ -645,6 +728,50 @@
         </div>
       </div>
       <div class="safety-banner" id="safetyOut"></div>
+    </div>
+  </div>
+
+  <!-- ROW 8: DEDICATED CONTACT & COLLABORATION BENTO -->
+  <div class="bento" id="bento-contact">
+    <div class="tile span-12">
+      <div class="contact-grid">
+        <div>
+          <div class="issue-tag mono">DIRECT INQUIRIES &amp; COLLABORATION</div>
+          <h2 class="sec-title serif">Get in Touch with the Project Lead</h2>
+          <p class="sec-sub" style="margin-bottom:1.25rem;">
+            Interested in the CAD models, Ansys FEA files, single-sided PCB Gerber layouts, Arduino Due C++ firmware, or discussing mechanical engineering roles and R&amp;D collaborations? Reach out directly anytime.
+          </p>
+          <div class="btn-row" style="margin-bottom:0;">
+            <a href="tel:+923101528749" class="neu-btn primary">📞 Call 0310-1528749</a>
+            <a href="https://wa.me/923101528749" target="_blank" class="neu-btn emerald">💬 WhatsApp Message</a>
+            <a href="mailto:434mujtaba@gmail.com?subject=PIEAS%20Digital%20Extensometer%20Inquiry" class="neu-btn">✉️ Send Email</a>
+          </div>
+        </div>
+
+        <div class="contact-cards">
+          <div class="c-pill-box">
+            <div>
+              <small>Lead Engineer</small>
+              <strong>Mujtaba Hassan</strong>
+              <span style="display:block; font-size:0.78rem; color:var(--slate);">Co-Engineer: Muhammad Khizer Khan • Supervisor: Dr. Zahid Iqbal</span>
+            </div>
+          </div>
+          <div class="c-pill-box">
+            <div>
+              <small>Phone / WhatsApp</small>
+              <strong class="mono">+92 310 1528749</strong>
+            </div>
+            <button class="neu-btn" style="padding:0.45rem 0.85rem; font-size:0.78rem;" onclick="copyText('03101528749', this)">Copy</button>
+          </div>
+          <div class="c-pill-box">
+            <div>
+              <small>Email Address</small>
+              <strong class="mono">434mujtaba@gmail.com</strong>
+            </div>
+            <button class="neu-btn" style="padding:0.45rem 0.85rem; font-size:0.78rem;" onclick="copyText('434mujtaba@gmail.com', this)">Copy</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -686,7 +813,6 @@
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
-    // Axes
     ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -698,7 +824,6 @@
     ctx.fillText('30', 4, 16);
     ctx.fillText('1.10', 176, 147);
 
-    // Yellow Plot Line
     ctx.strokeStyle = '#fde047';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1054,6 +1179,13 @@
       out.style.color = 'var(--red)';
       out.innerHTML = `🛑 STOP — EXCEEDS LOAD CELL LIMIT: Predicted Force = <b>${force.toFixed(1)} N</b> exceeds the 1176 N sensor limit (though within the 3302.5 N Al6061 frame rating).`;
     }
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = old; }, 1500);
   }
 
   // Initialize Everything
